@@ -25,8 +25,8 @@ OtsSlowControlsInterface::OtsSlowControlsInterface(
 	else
 	{
 		const char* userData = getenv("USER_DATA");
-		dataPath_            = std::string(userData ? userData : ".") +
-		            "/ServiceData/SlowControlsData";
+		dataPath_ =
+		    std::string(userData ? userData : ".") + "/ServiceData/SlowControlsData";
 	}
 	__COUT_INFO__ << "OtsSlowControlsInterface reading aggregate files from: "
 	              << dataPath_ << __E__;
@@ -78,7 +78,7 @@ void OtsSlowControlsInterface::scanFiles()
 				offset = start;
 				break;
 			}
-			offset = in.tellg();
+			offset  = in.tellg();
 			auto& h = history_[name];
 			h.push_back({t, value});
 			if(h.size() > MAX_HISTORY_)

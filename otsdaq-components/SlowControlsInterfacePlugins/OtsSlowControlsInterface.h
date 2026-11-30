@@ -44,14 +44,14 @@ class OtsSlowControlsInterface : public SlowControlsVInterface
 		std::string time_, value_;
 	};
 
-	void        scanFiles();  // read new lines of aggregate files (throttled)
+	void scanFiles();  // read new lines of aggregate files (throttled)
 
-	std::string                         dataPath_;
-	std::mutex                          mutex_;
-	time_t                              lastScan_ = 0;
-	std::map<std::string, std::streamoff> fileOffsets_;  // file -> bytes consumed
-	std::map<std::string, std::deque<Sample>> history_;  // channel -> samples
-	static const size_t                 MAX_HISTORY_ = 2000;
+	std::string                               dataPath_;
+	std::mutex                                mutex_;
+	time_t                                    lastScan_ = 0;
+	std::map<std::string, std::streamoff>     fileOffsets_;  // file -> bytes consumed
+	std::map<std::string, std::deque<Sample>> history_;      // channel -> samples
+	static const size_t                       MAX_HISTORY_ = 2000;
 };
 
 ///}
