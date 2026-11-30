@@ -1,3 +1,4 @@
+#include <iomanip>  // std::setw etc.
 #include <iostream>
 #include <set>
 #include "otsdaq-components/FEInterfaces/FEOtsUDPTemplateInterface.h"
