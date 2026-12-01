@@ -151,15 +151,11 @@ std::vector<std::vector<std::string>> OtsSlowControlsInterface::getChannelHistor
 
 std::vector<std::vector<std::string>> OtsSlowControlsInterface::getLastAlarms(
     const std::string& /*Name*/)
-{
-	return {};
-}
+{ return {}; }
 
 std::vector<std::vector<std::string>> OtsSlowControlsInterface::getAlarmsLog(
     const std::string& /*Name*/)
-{
-	return {};
-}
+{ return {}; }
 
 std::array<std::string, 9> OtsSlowControlsInterface::getSettings(
     const std::string& /*Name*/)
@@ -170,8 +166,6 @@ std::array<std::string, 9> OtsSlowControlsInterface::getSettings(
 
 std::vector<std::vector<std::string>> OtsSlowControlsInterface::checkAlarmNotifications(
     void)
-{
-	return {};
-}
+{ return {}; }
 
 DEFINE_OTS_SLOW_CONTROLS(OtsSlowControlsInterface)
