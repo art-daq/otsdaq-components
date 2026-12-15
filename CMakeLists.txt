@@ -12,7 +12,7 @@ cmake_minimum_required (VERSION 3.19 FATAL_ERROR)
 
 find_package(cetmodules 3.16.00 REQUIRED)
 
-project(otsdaq-components VERSION 3.04.01)
+project(otsdaq-components VERSION 4.00.00)
 
 include(CetCMakeEnv)
 include(SetCompilerFlags)
@@ -40,6 +40,9 @@ cet_set_compiler_flags(
  NO_UNDEFINED
  EXTRA_FLAGS -pedantic -D_LIBCPP_ENABLE_CXX17_REMOVED_FEATURES=1 ${DT_FLAG}
  )
+if(APPLE) # Apple clang warns where gcc does not (deprecated sprintf, ...): keep -Werror on Linux, warn on macOS
+	add_compile_options(-Wno-error)
+endif()
 
 # Debug streamer.
 string(TOUPPER ${CMAKE_BUILD_TYPE} BTYPE_UC)
@@ -74,7 +77,16 @@ endif()
 
 find_package(otsdaq 2.06.06 REQUIRED EXPORT)
 
- include(BuildPlugins)
+if(DEFINED ENV{OTS_LITE})
+	# art::plugin builder base without art; otsdaq installs it in <prefix>/Modules (see otsdaq/Modules/lite)
+	add_definitions(-DOTS_LITE)
+	if(DEFINED ENV{OTS_MAXLITE})
+		add_definitions(-DOTS_MAXLITE) # no TRACE/messagefacility/cetlib/fhiclcpp/Boost
+	endif()
+	include(BasicPlugin)
+else()
+	include(BuildPlugins)
+endif()
 
 # Code
 add_subdirectory(otsdaq-components)

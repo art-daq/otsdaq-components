@@ -108,9 +108,7 @@ ots::FECommanderInterface::FECommanderInterface(
 
 //========================================================================================================================
 ots::FECommanderInterface::~FECommanderInterface(void)
-{
-	__COUT__ << "Destructor" << __E__;
-}  //end destructor()
+{ __COUT__ << "Destructor" << __E__; }  //end destructor()
 
 //==============================================================================
 /// AppStatusWorkLoop
