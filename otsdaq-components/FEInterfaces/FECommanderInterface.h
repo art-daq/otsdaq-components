@@ -1,8 +1,10 @@
-#ifndef _ots_FECommanderInterface_h_
-#define _ots_FECommanderInterface_h_
+#ifndef OTSDAQ_COMPONENTS_OTSDAQ_COMPONENTS_FEINTERFACES_FECOMMANDERINTERFACE_H_
+#define OTSDAQ_COMPONENTS_OTSDAQ_COMPONENTS_FEINTERFACES_FECOMMANDERINTERFACE_H_
 
 #include "otsdaq/FECore/FEVInterface.h"
 #include "otsdaq/NetworkUtilities/TransceiverSocket.h"
+
+#include <string>
 
 namespace ots
 {
@@ -14,12 +16,12 @@ class FECommanderInterface : public FEVInterface, public TransceiverSocket
 	                     const std::string&       interfaceConfigurationPath);
 	virtual ~FECommanderInterface(void);
 
-	void configure(void);
-	void halt(void);
-	void pause(void);
-	void resume(void);
-	void start(std::string runNumber = "");
-	void stop(void);
+	void configure(void) override;
+	void halt(void) override;
+	void pause(void) override;
+	void resume(void) override;
+	void start(std::string runNumber = "") override;
+	void stop(void) override;
 	//	bool running          (void);
 
 	void universalRead(char* address, char* returnValue) override
@@ -56,4 +58,4 @@ class FECommanderInterface : public FEVInterface, public TransceiverSocket
 };
 }  // namespace ots
 
-#endif
+#endif  // OTSDAQ_COMPONENTS_OTSDAQ_COMPONENTS_FEINTERFACES_FECOMMANDERINTERFACE_H_

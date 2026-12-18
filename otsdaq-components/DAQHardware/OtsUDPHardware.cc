@@ -212,7 +212,7 @@ try
 	if((acknowledgment_[0] >> 4))
 	{
 		__SS__ << "Error in OTS protocol encountered! " << std::setfill('0')
-		       << std::setw(2) << std::hex << (((int16_t)acknowledgment_[0]) & 0xff)
+		       << std::setw(2) << std::hex << ((static_cast<int16_t>(acknowledgment_[0])) & 0xff)
 		       << "-" << std::dec << __E__;
 		__SS_THROW__;
 	}
@@ -319,7 +319,7 @@ try
 	if((receiveBuffer[0] >> 5))  // FIXME?? also consider bit 4?
 	{
 		__SS__ << "Error in OTS protocol encountered! " << std::setfill('0')
-		       << std::setw(2) << std::hex << (((int16_t)receiveBuffer[0]) & 0xff) << "-"
+		       << std::setw(2) << std::hex << ((static_cast<int16_t>(receiveBuffer[0])) & 0xff) << "-"
 		       << std::dec << __E__;
 		//__SS_THROW__;
 	}

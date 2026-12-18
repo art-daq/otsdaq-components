@@ -43,7 +43,7 @@ FEOtsUDPTemplateInterface::FEOtsUDPTemplateInterface(
 	universalDataSize_    = 8;
 
 	// example self-call of FE-macros
-	if(1)
+	if(true)
 	{
 		// registration of FEMacro 'varTest2' generated, Oct-11-2018 02:28:57, by 'admin'
 		// using MacroMaker.
@@ -89,7 +89,7 @@ FEOtsUDPTemplateInterface::FEOtsUDPTemplateInterface(
 	}  // end example of calling own FE-macros
 
 	// example of using int, float, and string bitmaps
-	if(1)
+	if(true)
 	{
 		try
 		{
@@ -550,7 +550,7 @@ void ots::FEOtsUDPTemplateInterface::universalRead(char* address, char* returnVa
 		oss << "Universal Read Address: 0x";
 		for(unsigned int i = 0; i < universalAddressSize_; ++i)
 			oss << std::uppercase << std::setfill('0') << std::setw(2) << std::hex
-			    << (uint16_t)address[universalAddressSize_ - 1 - i];
+			    << static_cast<uint16_t>(address[universalAddressSize_ - 1 - i]);
 		//sprintf(buff,"%2.2X", (unsigned char)address[universalAddressSize_ - 1 - i]);
 		oss << __E__;
 		__FE_COUT__ << oss.str();
@@ -570,7 +570,7 @@ void ots::FEOtsUDPTemplateInterface::universalRead(char* address, char* returnVa
 		oss << "Universal Read Data: 0x";
 		for(unsigned int i = 0; i < universalDataSize_; ++i)
 			oss << std::uppercase << std::setfill('0') << std::setw(2) << std::hex
-			    << (uint16_t)returnValue[universalDataSize_ - 1 - i];
+			    << static_cast<uint16_t>(returnValue[universalDataSize_ - 1 - i]);
 		// printf("%2.2X", (unsigned char)returnValue[universalDataSize_ - 1 - i]);
 		oss << __E__;
 		__FE_COUT__ << oss.str();
@@ -593,7 +593,7 @@ void ots::FEOtsUDPTemplateInterface::universalWrite(char* address, char* writeVa
 			oss << "Universal Write Address: 0x";
 			for(unsigned int i = 0; i < universalAddressSize_; ++i)
 				oss << std::uppercase << std::setfill('0') << std::setw(2) << std::hex
-				    << (uint16_t)address[universalAddressSize_ - 1 - i];
+				    << static_cast<uint16_t>(address[universalAddressSize_ - 1 - i]);
 			// printf("%2.2X", (unsigned char)address[universalAddressSize_ - 1 - i]);
 			oss << __E__;
 			__FE_COUT__ << oss.str();
@@ -603,7 +603,7 @@ void ots::FEOtsUDPTemplateInterface::universalWrite(char* address, char* writeVa
 			oss << "Universal Write Data: 0x";
 			for(unsigned int i = 0; i < universalDataSize_; ++i)
 				oss << std::uppercase << std::setfill('0') << std::setw(2) << std::hex
-				    << (uint16_t)writeValue[universalDataSize_ - 1 - i];
+				    << static_cast<uint16_t>(writeValue[universalDataSize_ - 1 - i]);
 			// printf("%2.2X", (unsigned char)writeValue[universalDataSize_ - 1 - i]);
 			oss << __E__;
 			__FE_COUT__ << oss.str();
