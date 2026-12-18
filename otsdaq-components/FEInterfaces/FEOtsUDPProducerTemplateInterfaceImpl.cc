@@ -325,7 +325,7 @@ bool FEOtsUDPProducerTemplateInterface::running(void)
 				return true;
 			}
 
-			if(1)  // test data buffers
+			if(true)  // test data buffers
 			{
 				// sleep(1);
 				unsigned long long value  = 0xB57321;  // this is 8-bytes
@@ -359,7 +359,7 @@ bool FEOtsUDPProducerTemplateInterface::running(void)
 				__CFG_COUTV__(DataProcessor::theCircularBuffer_);
 			}
 		}
-		if(0)
+		if(false)
 		{
 			unsigned long long value = 0xA54321;  // this is 8-bytes
 			std::string        buffer;
@@ -433,7 +433,7 @@ void ots::FEOtsUDPProducerTemplateInterface::universalRead(char* address,
 
 	__FE_COUT__ << "Request: ";
 	for(unsigned int i = 0; i < universalAddressSize_; ++i)
-		printf("%2.2X", (unsigned char)address[i]);
+		printf("%2.2X", static_cast<unsigned char>(address[i]));
 	std::cout << __E__;
 
 	std::string readBuffer, sendBuffer;
@@ -455,7 +455,7 @@ void ots::FEOtsUDPProducerTemplateInterface::universalWrite(char* address,
 	__FE_COUT__ << "data size " << universalDataSize_ << __E__;
 	__FE_COUT__ << "Sending: ";
 	for(unsigned int i = 0; i < universalAddressSize_; ++i)
-		printf("%2.2X", (unsigned char)address[i]);
+		printf("%2.2X", static_cast<unsigned char>(address[i]));
 	std::cout << __E__;
 
 	std::string sendBuffer;

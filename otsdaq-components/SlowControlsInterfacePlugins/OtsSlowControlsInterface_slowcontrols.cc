@@ -42,7 +42,7 @@ void OtsSlowControlsInterface::destroy() {}
 // scanFiles: caller must hold mutex_
 void OtsSlowControlsInterface::scanFiles()
 {
-	time_t now = time(0);
+	time_t now = time(nullptr);
 	if(now == lastScan_)
 		return;  // at most once per second
 	lastScan_ = now;

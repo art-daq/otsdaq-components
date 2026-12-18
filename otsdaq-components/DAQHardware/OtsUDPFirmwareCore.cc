@@ -238,7 +238,7 @@ void OtsUDPFirmwareCore::OtsUDPFirmwareCore::readAdvanced(std::string& buffer,
 	buffer.resize(buffer.length() + 2 + 8, '\0');
 
 	buffer[begin + 0] =
-	    (uint8_t)0 | commandTypeOptions;  // OtsUDPFirmwareCore::readAdvanced
+	    static_cast<uint8_t>(0) | commandTypeOptions;  // OtsUDPFirmwareCore::readAdvanced
 	buffer[begin + 1] = size;             //# of 64 bits words
 
 	// NOTE -- be wary of copy_n RAR -- it failed for me with uint32_t size
